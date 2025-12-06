@@ -259,5 +259,5 @@ When OpenAI API key is configured:
 
 **AIMMS is for informational purposes only and should not be considered medical advice.** Always consult with qualified healthcare professionals for medical decisions. In emergencies, call your local emergency services immediately.
 
-  <p>Made with ❤️ for better healthcare</p>
-  <p>© 2024 AIMMS - AI Medical Management System</p
+  <p>Built with care to empower every patient.</p>
+  <p>© 2025 AIMMS - AI Medical Management System</p
