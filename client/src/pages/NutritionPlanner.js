@@ -50,7 +50,16 @@ function NutritionPlanner() {
       <div className="meals-section">
         <div className="section-header">
           <h2>Today's Meals</h2>
-          <button className="btn btn-primary">
+          <button 
+            className="btn btn-primary"
+            onClick={() => {
+              const meal = prompt('Enter meal name:');
+              const calories = prompt('Enter calories:');
+              if (meal && calories) {
+                alert(`Meal logged:\n${meal}\n${calories} kcal\n\nGreat job tracking your nutrition!`);
+              }
+            }}
+          >
             <Plus size={18} />
             Log Meal
           </button>

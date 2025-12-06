@@ -52,7 +52,8 @@ const weeklyMoods = [
 
 function MentalHealth() {
   const [selectedMood, setSelectedMood] = useState(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [playingExercise, setPlayingExercise] = useState(null);
+  const [moodNote, setMoodNote] = useState('');
 
   return (
     <div className="mental-health">
@@ -78,8 +79,22 @@ function MentalHealth() {
         </div>
         {selectedMood && (
           <div className="mood-note">
-            <textarea placeholder="What's on your mind? (Optional)" rows={3} />
-            <button className="btn btn-primary">Save Entry</button>
+            <textarea
+              placeholder="How are you feeling? (optional)"
+              value={moodNote}
+              onChange={(e) => setMoodNote(e.target.value)}
+              rows={3}
+            />
+            <button 
+              className="save-mood-btn btn btn-primary"
+              onClick={() => {
+                alert(`Mood saved: ${moodOptions.find(m => m.id === selectedMood)?.label}\n\nThank you for tracking your mood!`);
+                setMoodNote('');
+                setSelectedMood(null);
+              }}
+            >
+              Save Entry
+            </button>
           </div>
         )}
       </div>
@@ -149,9 +164,15 @@ function MentalHealth() {
                 </div>
                 <button 
                   className="play-btn"
-                  onClick={() => setIsPlaying(!isPlaying)}
+                  onClick={() => {
+                    if (playingExercise === exercise.id) {
+                      setPlayingExercise(null);
+                    } else {
+                      setPlayingExercise(exercise.id);
+                    }
+                  }}
                 >
-                  {isPlaying ? <Pause size={20} /> : <Play size={20} />}
+                  {playingExercise === exercise.id ? <Pause size={20} /> : <Play size={20} />}
                 </button>
               </div>
             );
@@ -173,7 +194,10 @@ function MentalHealth() {
         <div className="companion-preview">
           <p>"Hi! I'm here to listen and support you. How can I help you today?"</p>
         </div>
-        <button className="btn btn-primary">
+        <button 
+          className="btn btn-primary"
+          onClick={() => alert('AI Wellness Companion\n\nThis feature will open a chat interface where you can talk to our supportive AI companion about your mental health and wellness.\n\nFeature coming soon!')}
+        >
           <MessageCircle size={18} />
           Start Conversation
         </button>

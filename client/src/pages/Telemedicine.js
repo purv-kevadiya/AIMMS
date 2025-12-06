@@ -90,6 +90,13 @@ function Telemedicine() {
   const [inCall, setInCall] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isVideoOff, setIsVideoOff] = useState(false);
+  const [sortBy, setSortBy] = useState('recommended');
+  const [showFilters, setShowFilters] = useState(false);
+  const [filters, setFilters] = useState({
+    priceRange: 'all',
+    rating: 'all',
+    experience: 'all'
+  });
 
   if (inCall) {
     return (
@@ -136,7 +143,16 @@ function Telemedicine() {
           <button className="control-btn">
             <MessageCircle size={24} />
           </button>
-          <button className="control-btn end-call" onClick={() => setInCall(false)}>
+          <button 
+            className="control-btn end-call" 
+            onClick={() => {
+              if (window.confirm('End call?')) {
+                setInCall(false);
+                setIsMuted(false);
+                setIsVideoOff(false);
+              }
+            }}
+          >
             <PhoneOff size={24} />
           </button>
         </div>
@@ -198,10 +214,57 @@ function Telemedicine() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <button className="filter-btn">
+        <button 
+          className="filter-btn"
+          onClick={() => setShowFilters(!showFilters)}
+        >
           <Filter size={18} />
           Filters
         </button>
+        {showFilters && (
+          <div className="filters-panel">
+            <h4>Filter Doctors</h4>
+            <div className="filter-group">
+              <label>Price Range</label>
+              <select 
+                value={filters.priceRange}
+                onChange={(e) => setFilters({...filters, priceRange: e.target.value})}
+              >
+                <option value="all">All Prices</option>
+                <option value="0-500">₹0 - ₹500</option>
+                <option value="500-1000">₹500 - ₹1000</option>
+                <option value="1000+">₹1000+</option>
+              </select>
+            </div>
+            <div className="filter-group">
+              <label>Minimum Rating</label>
+              <select 
+                value={filters.rating}
+                onChange={(e) => setFilters({...filters, rating: e.target.value})}
+              >
+                <option value="all">All Ratings</option>
+                <option value="4.5">4.5+</option>
+                <option value="4.7">4.7+</option>
+                <option value="4.9">4.9+</option>
+              </select>
+            </div>
+            <div className="filter-group">
+              <label>Experience</label>
+              <select 
+                value={filters.experience}
+                onChange={(e) => setFilters({...filters, experience: e.target.value})}
+              >
+                <option value="all">All</option>
+                <option value="10+">10+ years</option>
+                <option value="15+">15+ years</option>
+                <option value="20+">20+ years</option>
+              </select>
+            </div>
+            <button className="apply-filters-btn" onClick={() => setShowFilters(false)}>
+              Apply Filters
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Specializations */}
@@ -225,15 +288,42 @@ function Telemedicine() {
       <div className="doctors-section">
         <div className="section-header">
           <h2>Available Doctors</h2>
-          <select className="sort-select">
-            <option>Sort by: Recommended</option>
-            <option>Price: Low to High</option>
-            <option>Rating: High to Low</option>
-            <option>Experience</option>
+          <select 
+            className="sort-select"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+          >
+            <option value="recommended">Sort by: Recommended</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Rating: High to Low</option>
+            <option value="experience">Experience</option>
           </select>
         </div>
         <div className="doctors-list">
-          {doctors.map((doctor) => (
+          {doctors
+            .filter(doctor => {
+              if (selectedSpec && doctor.specialty !== specializations.find(s => s.id === selectedSpec)?.name) return false;
+              if (searchTerm && !doctor.name.toLowerCase().includes(searchTerm.toLowerCase()) && 
+                  !doctor.specialty.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+              if (filters.priceRange === '0-500' && doctor.fee > 500) return false;
+              if (filters.priceRange === '500-1000' && (doctor.fee < 500 || doctor.fee > 1000)) return false;
+              if (filters.priceRange === '1000+' && doctor.fee < 1000) return false;
+              if (filters.rating !== 'all' && doctor.rating < parseFloat(filters.rating)) return false;
+              return true;
+            })
+            .sort((a, b) => {
+              if (sortBy === 'price-low') return a.fee - b.fee;
+              if (sortBy === 'price-high') return b.fee - a.fee;
+              if (sortBy === 'rating') return b.rating - a.rating;
+              if (sortBy === 'experience') {
+                const aExp = parseInt(a.experience);
+                const bExp = parseInt(b.experience);
+                return bExp - aExp;
+              }
+              return 0;
+            })
+            .map((doctor) => (
             <div key={doctor.id} className="doctor-card">
               <div className="doctor-main">
                 <div className="doctor-avatar">
@@ -258,17 +348,34 @@ function Telemedicine() {
               </div>
               <div className="doctor-actions">
                 <div className="fee-info">
-                  <span className="fee">₹{doctor.fee}</span>
+                  <span className="fee">₹{doctor.fee.toLocaleString('en-IN')}</span>
                   <span className="availability">
                     <Clock size={14} /> {doctor.nextAvailable}
                   </span>
                 </div>
                 <div className="action-buttons">
-                  <button className="btn-video">
+                  <button 
+                    className="btn-video"
+                    onClick={() => {
+                      const confirmCall = window.confirm(`Start video consultation with ${doctor.name}?`);
+                      if (confirmCall) {
+                        setInCall(true);
+                      }
+                    }}
+                  >
                     <Video size={18} />
                     Video Consult
                   </button>
-                  <button className="btn-schedule">
+                  <button 
+                    className="btn-schedule"
+                    onClick={() => {
+                      const date = prompt('Enter preferred date (DD/MM/YYYY):');
+                      const time = prompt('Enter preferred time (HH:MM):');
+                      if (date && time) {
+                        alert(`Appointment scheduled with ${doctor.name} on ${date} at ${time}`);
+                      }
+                    }}
+                  >
                     <Calendar size={18} />
                     Schedule
                   </button>

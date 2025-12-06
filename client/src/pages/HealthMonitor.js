@@ -99,7 +99,16 @@ function HealthMonitor() {
             {isConnected ? <Wifi size={18} /> : <WifiOff size={18} />}
             <span>{isConnected ? 'Connected' : 'Disconnected'}</span>
           </div>
-          <button className="control-btn" onClick={() => setIsConnected(!isConnected)}>
+          <button 
+            className="control-btn" 
+            onClick={() => {
+              const settings = prompt('Settings:\n1. Alert Thresholds\n2. Update Frequency\n3. Data Retention\n\nEnter option (1-3) or Cancel:');
+              if (settings) {
+                alert(`Settings option ${settings} selected. This feature will be implemented soon.`);
+              }
+            }}
+            title="Settings"
+          >
             <Settings size={20} />
           </button>
           <button 

@@ -147,9 +147,49 @@ function ReportAnalyzer() {
     setFiles(prev => prev.filter(f => f.id !== id));
   };
 
-  const handleAnalyze = () => {
+  // Validate if file is medical-related
+  const validateMedicalFile = async (file) => {
+    // Check file name for medical keywords
+    const medicalKeywords = [
+      'blood', 'test', 'report', 'lab', 'medical', 'health', 'diagnosis', 'prescription',
+      'xray', 'x-ray', 'ct', 'scan', 'mri', 'ecg', 'ekg', 'ultrasound', 'pathology',
+      'cbc', 'covid', 'vaccine', 'immunization', 'doctor', 'clinic', 'hospital',
+      'patient', 'treatment', 'medication', 'medicine', 'disease', 'condition',
+      'symptom', 'diagnosis', 'therapy', 'surgery', 'discharge', 'summary'
+    ];
+    
+    const fileName = file.name.toLowerCase();
+    const hasMedicalKeyword = medicalKeywords.some(keyword => fileName.includes(keyword));
+    
+    // For images, we'll do a basic check - in production, use image recognition API
+    if (file.type.startsWith('image/')) {
+      // Check if it looks like a medical document/image
+      // This is a simple heuristic - in production, use proper image analysis
+      return hasMedicalKeyword || fileName.includes('report') || fileName.includes('test');
+    }
+    
+    // For PDFs and documents, check filename
+    return hasMedicalKeyword;
+  };
+
+  const handleAnalyze = async () => {
+    if (files.length === 0) return;
+    
+    // Validate all files are medical-related
+    const validationResults = await Promise.all(
+      files.map(file => validateMedicalFile(file.file))
+    );
+    
+    const invalidFiles = files.filter((file, index) => !validationResults[index]);
+    
+    if (invalidFiles.length > 0) {
+      alert(`⚠️ Medical File Validation Failed\n\nThese files don't appear to be medical documents:\n${invalidFiles.map(f => f.file.name).join('\n')}\n\nPlease upload only medical reports, lab tests, prescriptions, or medical imaging files.`);
+      return;
+    }
+    
     setAnalyzing(true);
-    // Simulate AI analysis
+    
+    // Simulate AI analysis with validation
     setTimeout(() => {
       setAnalyzing(false);
       setAnalysis(sampleAnalysis);

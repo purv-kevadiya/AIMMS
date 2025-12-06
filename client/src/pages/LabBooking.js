@@ -42,10 +42,16 @@ const nearbyLabs = [
 ];
 
 const healthPackages = [
-  { id: 1, name: 'Basic Health Checkup', tests: 45, price: 999, originalPrice: 2500, popular: true },
-  { id: 2, name: 'Comprehensive Health Package', tests: 78, price: 1999, originalPrice: 5000, popular: false },
-  { id: 3, name: 'Diabetes Care Package', tests: 25, price: 799, originalPrice: 1800, popular: false },
-  { id: 4, name: 'Heart Health Package', tests: 32, price: 1499, originalPrice: 3500, popular: true },
+  { id: 1, name: 'Basic Health Checkup', tests: 45, price: 999, originalPrice: 2500, popular: true, category: 'all' },
+  { id: 2, name: 'Comprehensive Health Package', tests: 78, price: 1999, originalPrice: 5000, popular: false, category: 'all' },
+  { id: 3, name: 'Diabetes Care Package', tests: 25, price: 799, originalPrice: 1800, popular: false, category: 'blood' },
+  { id: 4, name: 'Heart Health Package', tests: 32, price: 1499, originalPrice: 3500, popular: true, category: 'cardiac' },
+  { id: 5, name: 'Women Health Package', tests: 35, price: 1299, originalPrice: 3000, popular: false, category: 'hormone' },
+  { id: 6, name: 'Senior Citizen Package', tests: 60, price: 1799, originalPrice: 4500, popular: false, category: 'all' },
+  { id: 7, name: 'Thyroid Profile Package', tests: 8, price: 599, originalPrice: 1200, popular: false, category: 'hormone' },
+  { id: 8, name: 'Liver Function Package', tests: 12, price: 699, originalPrice: 1500, popular: false, category: 'blood' },
+  { id: 9, name: 'Kidney Function Package', tests: 10, price: 649, originalPrice: 1400, popular: false, category: 'blood' },
+  { id: 10, name: 'Complete Cardiac Package', tests: 18, price: 1499, originalPrice: 3500, popular: true, category: 'cardiac' },
 ];
 
 function LabBooking() {
@@ -53,6 +59,10 @@ function LabBooking() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [cart, setCart] = useState([]);
   const [collectionType, setCollectionType] = useState('home');
+  const [selectedPackage, setSelectedPackage] = useState(null);
+  const [packageIndex, setPackageIndex] = useState(0);
+  const [showFilters, setShowFilters] = useState(false);
+  const [packageFilter, setPackageFilter] = useState('all');
 
   const addToCart = (test) => {
     if (!cart.find(item => item.id === test.id)) {
@@ -76,7 +86,7 @@ function LabBooking() {
         {cart.length > 0 && (
           <div className="cart-summary">
             <span>{cart.length} tests selected</span>
-            <span className="cart-total">₹{totalPrice}</span>
+            <span className="cart-total">₹{totalPrice.toLocaleString('en-IN')}</span>
           </div>
         )}
       </div>
@@ -92,10 +102,43 @@ function LabBooking() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <button className="filter-btn">
+        <button 
+          className="filter-btn"
+          onClick={() => setShowFilters(!showFilters)}
+        >
           <Filter size={18} />
           Filters
         </button>
+        {showFilters && (
+          <div className="filters-panel">
+            <h4>Filter Packages</h4>
+            <div className="filter-group">
+              <label>Category</label>
+              <select 
+                value={packageFilter}
+                onChange={(e) => setPackageFilter(e.target.value)}
+              >
+                <option value="all">All Categories</option>
+                <option value="blood">Blood Tests</option>
+                <option value="cardiac">Cardiac Tests</option>
+                <option value="hormone">Hormone Tests</option>
+                <option value="imaging">Imaging</option>
+              </select>
+            </div>
+            <div className="filter-group">
+              <label>Price Range</label>
+              <select>
+                <option>All Prices</option>
+                <option>Under ₹1000</option>
+                <option>₹1000 - ₹2000</option>
+                <option>Above ₹2000</option>
+              </select>
+            </div>
+            <button className="apply-filters-btn" onClick={() => setShowFilters(false)}>
+              Apply Filters
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Collection Type */}
@@ -139,27 +182,69 @@ function LabBooking() {
       <div className="packages-section">
         <div className="section-header">
           <h2>Health Packages</h2>
-          <button className="view-all">View All <ChevronRight size={16} /></button>
+          <div className="package-controls">
+            <button 
+              className="package-nav-btn"
+              onClick={() => setPackageIndex(Math.max(0, packageIndex - 1))}
+              disabled={packageIndex === 0}
+            >
+              ←
+            </button>
+            <button className="view-all">View All <ChevronRight size={16} /></button>
+            <button 
+              className="package-nav-btn"
+              onClick={() => setPackageIndex(Math.min(healthPackages.length - 1, packageIndex + 1))}
+              disabled={packageIndex === healthPackages.length - 1}
+            >
+              →
+            </button>
+          </div>
         </div>
-        <div className="packages-grid">
-          {healthPackages.map((pkg) => (
+        <div className="packages-slider" style={{ transform: `translateX(-${packageIndex * 100}%)` }}>
+          {healthPackages
+            .filter(pkg => packageFilter === 'all' || pkg.category === packageFilter || selectedCategory === null || pkg.category === selectedCategory)
+            .map((pkg) => (
             <div key={pkg.id} className="package-card">
               {pkg.popular && <span className="popular-tag">Popular</span>}
               <h3>{pkg.name}</h3>
               <p className="tests-count">Includes {pkg.tests} tests</p>
               <div className="package-pricing">
-                <span className="current-price">₹{pkg.price}</span>
-                <span className="original-price">₹{pkg.originalPrice}</span>
+                <span className="current-price">₹{pkg.price.toLocaleString('en-IN')}</span>
+                <span className="original-price">₹{pkg.originalPrice.toLocaleString('en-IN')}</span>
                 <span className="discount-badge">
                   <Percent size={12} /> {Math.round((1 - pkg.price/pkg.originalPrice) * 100)}% OFF
                 </span>
               </div>
-              <button className="book-btn" onClick={() => addToCart(pkg)}>
+              <button 
+                className="book-btn" 
+                onClick={() => {
+                  setSelectedPackage(pkg);
+                  addToCart(pkg);
+                }}
+              >
                 Book Now
               </button>
             </div>
           ))}
         </div>
+        {selectedPackage && (
+          <div className="selected-package-info">
+            <h4>Selected: {selectedPackage.name}</h4>
+            <button 
+              className="schedule-btn"
+              onClick={() => {
+                const date = prompt('Enter collection date (DD/MM/YYYY):');
+                const time = prompt('Enter preferred time (HH:MM):');
+                if (date && time) {
+                  alert(`Collection scheduled for ${date} at ${time}. Our team will contact you soon.`);
+                  setSelectedPackage(null);
+                }
+              }}
+            >
+              Schedule Collection
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Popular Tests */}
@@ -180,8 +265,8 @@ function LabBooking() {
               </div>
               <div className="test-pricing">
                 <div className="prices">
-                  <span className="current">₹{test.price}</span>
-                  <span className="original">₹{test.originalPrice}</span>
+                  <span className="current">₹{test.price.toLocaleString('en-IN')}</span>
+                  <span className="original">₹{test.originalPrice.toLocaleString('en-IN')}</span>
                 </div>
                 <span className="discount">{test.discount}% off</span>
               </div>
@@ -233,9 +318,19 @@ function LabBooking() {
         <div className="floating-cart">
           <div className="cart-info">
             <span className="cart-count">{cart.length} tests</span>
-            <span className="cart-price">₹{totalPrice}</span>
+            <span className="cart-price">₹{totalPrice.toLocaleString('en-IN')}</span>
           </div>
-          <button className="proceed-btn">
+          <button 
+            className="proceed-btn"
+            onClick={() => {
+              const date = prompt('Enter collection date (DD/MM/YYYY):');
+              const time = prompt('Enter preferred time (HH:MM):');
+              if (date && time) {
+                alert(`Collection scheduled for ${date} at ${time}.\n\nTests: ${cart.map(t => t.name).join(', ')}\nTotal: ₹${totalPrice}\n\nOur team will contact you soon.`);
+                setCart([]);
+              }
+            }}
+          >
             <Calendar size={18} />
             Schedule Collection
             <ArrowRight size={18} />

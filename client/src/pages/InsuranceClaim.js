@@ -89,13 +89,22 @@ function InsuranceClaim() {
   };
 
   return (
-    <div className="insurance-claim">
+    <div className="insurance-claim" style={{ minHeight: '100vh', width: '100%' }}>
       <div className="page-header">
         <div>
           <h1>Insurance Claim Assistant</h1>
           <p>AI-powered claim filing and tracking made simple</p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowNewClaim(true)}>
+        <button 
+          className="btn btn-primary" 
+          onClick={() => {
+            const type = prompt('Enter claim type (Hospitalization/Lab Tests/Consultation):');
+            const amount = prompt('Enter claim amount (₹):');
+            if (type && amount) {
+              alert(`New claim filed:\nType: ${type}\nAmount: ₹${amount}\n\nYour claim is being processed.`);
+            }
+          }}
+        >
           <Plus size={18} />
           File New Claim
         </button>
@@ -110,7 +119,10 @@ function InsuranceClaim() {
           <h3>AI Claim Assistant</h3>
           <p>Our AI can help you file claims correctly, verify documents, and maximize your reimbursement.</p>
         </div>
-        <button className="chat-btn">
+        <button 
+          className="chat-btn"
+          onClick={() => alert('AI Chat Assistant\n\nThis feature will help you:\n- File claims correctly\n- Verify documents\n- Maximize reimbursement\n\nFeature coming soon!')}
+        >
           <MessageCircle size={18} />
           Chat with AI
         </button>
@@ -147,7 +159,7 @@ function InsuranceClaim() {
                 <CheckCircle size={24} />
               </div>
               <div className="stat-info">
-                <span className="stat-value">₹45,000</span>
+                <span className="stat-value">₹{(45000).toLocaleString('en-IN')}</span>
                 <span className="stat-label">Total Claimed</span>
               </div>
             </div>
@@ -156,7 +168,7 @@ function InsuranceClaim() {
                 <Clock size={24} />
               </div>
               <div className="stat-info">
-                <span className="stat-value">₹7,500</span>
+                <span className="stat-value">₹{(7500).toLocaleString('en-IN')}</span>
                 <span className="stat-label">In Processing</span>
               </div>
             </div>
@@ -165,7 +177,7 @@ function InsuranceClaim() {
                 <DollarSign size={24} />
               </div>
               <div className="stat-info">
-                <span className="stat-value">₹4,55,000</span>
+                <span className="stat-value">₹{(455000).toLocaleString('en-IN')}</span>
                 <span className="stat-label">Available Coverage</span>
               </div>
             </div>
@@ -199,8 +211,11 @@ function InsuranceClaim() {
                     </div>
                   </div>
                   <div className="claim-amount">
-                    <span className="amount">₹{claim.amount.toLocaleString()}</span>
-                    <button className="view-btn">
+                    <span className="amount">₹{claim.amount.toLocaleString('en-IN')}</span>
+                    <button 
+                      className="view-btn"
+                      onClick={() => alert(`Claim Details:\n\nID: ${claim.id}\nType: ${claim.type}\nAmount: ₹${claim.amount}\nDate: ${claim.date}\nHospital: ${claim.hospital}\nStatus: ${claim.status}`)}
+                    >
                       View Details <ChevronRight size={16} />
                     </button>
                   </div>
@@ -236,7 +251,7 @@ function InsuranceClaim() {
                   </div>
                   <div className="detail-item">
                     <span className="label">Sum Insured</span>
-                    <span className="value">₹{policy.coverage.toLocaleString()}</span>
+                    <span className="value">₹{policy.coverage.toLocaleString('en-IN')}</span>
                   </div>
                   <div className="detail-item">
                     <span className="label">Valid Till</span>

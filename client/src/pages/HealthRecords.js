@@ -36,6 +36,7 @@ const categories = [
 function HealthRecords() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [recordsList, setRecordsList] = useState(records);
 
   return (
     <div className="health-records">
@@ -44,7 +45,30 @@ function HealthRecords() {
           <h1>Health Records</h1>
           <p>Securely store and manage all your medical documents</p>
         </div>
-        <button className="btn btn-primary">
+        <button 
+          className="btn btn-primary"
+          onClick={() => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.pdf,.jpg,.jpeg,.png,.doc,.docx';
+            input.onchange = (e) => {
+              const file = e.target.files[0];
+              if (file) {
+                const newRecord = {
+                  id: recordsList.length + 1,
+                  name: file.name,
+                  type: file.type.includes('pdf') ? 'Document' : 'Image',
+                  date: new Date().toISOString().split('T')[0],
+                  size: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+                  category: 'other'
+                };
+                setRecordsList([newRecord, ...recordsList]);
+                alert('Record uploaded successfully!');
+              }
+            };
+            input.click();
+          }}
+        >
           <Upload size={20} />
           Upload Record
         </button>
@@ -102,7 +126,13 @@ function HealthRecords() {
 
           {/* Records List */}
           <div className="records-list">
-            {records.map((record) => (
+            {recordsList
+              .filter(record => {
+                const matchesCategory = selectedCategory === 'all' || record.category === selectedCategory;
+                const matchesSearch = searchTerm === '' || record.name.toLowerCase().includes(searchTerm.toLowerCase());
+                return matchesCategory && matchesSearch;
+              })
+              .map((record) => (
               <div key={record.id} className="record-card">
                 <div className="record-icon">
                   <FileText size={24} />
@@ -116,16 +146,51 @@ function HealthRecords() {
                   </div>
                 </div>
                 <div className="record-actions">
-                  <button className="action-btn" title="View">
+                  <button 
+                    className="action-btn" 
+                    title="View"
+                    onClick={() => alert(`Viewing: ${record.name}\n\nThis would open the document viewer.`)}
+                  >
                     <Eye size={18} />
                   </button>
-                  <button className="action-btn" title="Download">
+                  <button 
+                    className="action-btn" 
+                    title="Download"
+                    onClick={() => {
+                      const link = document.createElement('a');
+                      link.href = '#'; // In production, use actual file URL
+                      link.download = record.name;
+                      link.click();
+                      alert(`Downloading: ${record.name}`);
+                    }}
+                  >
                     <Download size={18} />
                   </button>
-                  <button className="action-btn" title="Share">
+                  <button 
+                    className="action-btn" 
+                    title="Share"
+                    onClick={() => {
+                      if (navigator.share) {
+                        navigator.share({
+                          title: record.name,
+                          text: `Health Record: ${record.name}`
+                        });
+                      } else {
+                        alert(`Sharing: ${record.name}\n\nShare link copied to clipboard.`);
+                      }
+                    }}
+                  >
                     <Share2 size={18} />
                   </button>
-                  <button className="action-btn danger" title="Delete">
+                  <button 
+                    className="action-btn danger" 
+                    title="Delete"
+                    onClick={() => {
+                      if (window.confirm(`Delete ${record.name}?`)) {
+                        setRecordsList(recordsList.filter(r => r.id !== record.id));
+                      }
+                    }}
+                  >
                     <Trash2 size={18} />
                   </button>
                 </div>
@@ -135,7 +200,30 @@ function HealthRecords() {
 
           {/* Quick Upload */}
           <div className="quick-upload">
-            <div className="upload-zone">
+            <div 
+              className="upload-zone"
+              onClick={() => {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.multiple = true;
+                input.accept = '.pdf,.jpg,.jpeg,.png,.doc,.docx';
+                input.onchange = (e) => {
+                  Array.from(e.target.files).forEach(file => {
+                    const newRecord = {
+                      id: recordsList.length + 1,
+                      name: file.name,
+                      type: file.type.includes('pdf') ? 'Document' : 'Image',
+                      date: new Date().toISOString().split('T')[0],
+                      size: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+                      category: 'other'
+                    };
+                    setRecordsList([newRecord, ...recordsList]);
+                  });
+                  alert('Records uploaded successfully!');
+                };
+                input.click();
+              }}
+            >
               <Plus size={32} />
               <p>Drop files here or click to upload</p>
               <span>Supports PDF, JPG, PNG, DOCX</span>

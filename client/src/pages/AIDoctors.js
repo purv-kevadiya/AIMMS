@@ -30,97 +30,97 @@ import './AIDoctors.css';
 const aiDoctors = [
   {
     id: 'general',
-    name: 'Dr. AI General',
-    specialty: 'General Physician',
+    name: 'Dr. Rajesh Kumar',
+    specialty: 'MBBS, MD - General Medicine',
     icon: Stethoscope,
     color: 'primary',
     rating: 4.9,
     consultations: '50K+',
-    languages: ['English', 'Hindi', 'Spanish'],
+    languages: ['English', 'Hindi', 'Tamil'],
     description: 'Your first point of contact for any health concern. Expert in diagnosing common conditions and preventive care.',
     available: true
   },
   {
     id: 'cardio',
-    name: 'Dr. AI Cardio',
-    specialty: 'Cardiologist',
+    name: 'Dr. Priya Sharma',
+    specialty: 'MBBS, MD - Cardiology',
     icon: Heart,
     color: 'rose',
     rating: 4.9,
     consultations: '35K+',
-    languages: ['English', 'Hindi'],
+    languages: ['English', 'Hindi', 'Marathi'],
     description: 'Specialist in heart health, cardiovascular diseases, blood pressure, and cholesterol management.',
     available: true
   },
   {
     id: 'neuro',
-    name: 'Dr. AI Neuro',
-    specialty: 'Neurologist',
+    name: 'Dr. Amit Patel',
+    specialty: 'MBBS, MD - Neurology',
     icon: Brain,
     color: 'violet',
     rating: 4.8,
     consultations: '28K+',
-    languages: ['English', 'German'],
+    languages: ['English', 'Hindi', 'Gujarati'],
     description: 'Expert in brain, spine, and nervous system disorders including headaches, seizures, and memory issues.',
     available: true
   },
   {
     id: 'ortho',
-    name: 'Dr. AI Ortho',
-    specialty: 'Orthopedic',
+    name: 'Dr. Vikram Singh',
+    specialty: 'MBBS, MS - Orthopedics',
     icon: Bone,
     color: 'amber',
     rating: 4.9,
     consultations: '42K+',
-    languages: ['English', 'Spanish'],
+    languages: ['English', 'Hindi', 'Punjabi'],
     description: 'Specialist in bones, joints, muscles, and sports injuries. Expert in arthritis and spine problems.',
     available: true
   },
   {
     id: 'derma',
-    name: 'Dr. AI Derma',
-    specialty: 'Dermatologist',
+    name: 'Dr. Anjali Reddy',
+    specialty: 'MBBS, MD - Dermatology',
     icon: Smile,
     color: 'cyan',
     rating: 4.8,
     consultations: '38K+',
-    languages: ['English', 'French'],
+    languages: ['English', 'Hindi', 'Telugu'],
     description: 'Expert in skin, hair, and nail conditions. Specializes in acne, eczema, and cosmetic dermatology.',
     available: true
   },
   {
     id: 'ophthal',
-    name: 'Dr. AI Vision',
-    specialty: 'Ophthalmologist',
+    name: 'Dr. Meera Nair',
+    specialty: 'MBBS, MS - Ophthalmology',
     icon: Eye,
     color: 'blue',
     rating: 4.9,
     consultations: '25K+',
-    languages: ['English', 'Hindi'],
+    languages: ['English', 'Hindi', 'Malayalam'],
     description: 'Eye care specialist for vision problems, eye diseases, and surgical consultations.',
     available: true
   },
   {
     id: 'pedia',
-    name: 'Dr. AI Pedia',
-    specialty: 'Pediatrician',
+    name: 'Dr. Sunita Desai',
+    specialty: 'MBBS, MD - Pediatrics',
     icon: Baby,
     color: 'emerald',
     rating: 4.9,
     consultations: '45K+',
-    languages: ['English', 'Hindi', 'Spanish'],
+    languages: ['English', 'Hindi', 'Gujarati'],
     description: 'Child health expert from newborn to adolescent. Specializes in growth, development, and childhood diseases.',
     available: true
   },
   {
     id: 'psych',
-    name: 'Dr. AI Mind',
-    specialty: 'Psychiatrist',
+    name: 'Dr. Arjun Menon',
+    specialty: 'MBBS, MD - Psychiatry',
     icon: Activity,
     color: 'indigo',
     rating: 4.8,
     consultations: '30K+',
-    languages: ['English', 'Spanish'],
+    languages: ['English', 'Hindi', 'Malayalam'],
     description: 'Mental health expert for anxiety, depression, stress, and other psychological conditions.',
     available: true
   },
@@ -214,7 +214,7 @@ function AIDoctors() {
       id: messages.length + 1,
       type: 'user',
       content: inputMessage,
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })
     };
 
     setMessages([...messages, newMessage]);
@@ -227,7 +227,7 @@ function AIDoctors() {
         id: messages.length + 2,
         type: 'bot',
         content: "Thank you for your message. I'm analyzing your query and will provide a detailed response shortly. In the meantime, please ensure you're taking proper rest and staying hydrated. Is there anything specific you'd like me to focus on?",
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })
       };
       setMessages(prev => [...prev, aiResponse]);
       setIsTyping(false);
@@ -269,9 +269,13 @@ function AIDoctors() {
                   className={`doctor-card ${doctor.color}`}
                   onClick={() => setSelectedDoctor(doctor)}
                 >
-                  <div className="doctor-header">
-                    <div className="doctor-avatar">
-                      <Icon size={28} />
+                  <div className="doctor-header-square">
+                    <div className="doctor-avatar-square">
+                      <Icon size={32} />
+                    </div>
+                    <div className="doctor-name-square">
+                      <h3>{doctor.name}</h3>
+                      <p className="specialty">{doctor.specialty}</p>
                     </div>
                     <div className="availability">
                       <span className="status-dot" />
@@ -279,8 +283,6 @@ function AIDoctors() {
                     </div>
                   </div>
                   <div className="doctor-info">
-                    <h3>{doctor.name}</h3>
-                    <p className="specialty">{doctor.specialty}</p>
                     <p className="description">{doctor.description}</p>
                   </div>
                   <div className="doctor-stats">

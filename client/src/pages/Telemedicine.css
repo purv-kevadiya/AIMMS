@@ -17,10 +17,20 @@
 .join-btn:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(20, 184, 166, 0.4); }
 
 /* Search */
-.search-section { display: flex; gap: 1rem; margin-bottom: 2rem; }
+.search-section { display: flex; gap: 1rem; margin-bottom: 2rem; position: relative; }
 .search-bar { flex: 1; display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.25rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-xl); }
 .search-bar svg { color: var(--neutral-500); }
 .search-bar input { flex: 1; background: none; border: none; color: white; font-size: 0.9375rem; outline: none; }
+.filter-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-xl); color: var(--neutral-300); font-size: 0.9375rem; cursor: pointer; transition: all var(--transition-fast); }
+.filter-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.filters-panel { position: absolute; top: 100%; right: 0; margin-top: 0.5rem; padding: 1.5rem; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-xl); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); z-index: 100; min-width: 280px; }
+.filters-panel h4 { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+.filter-group { margin-bottom: 1rem; }
+.filter-group label { display: block; font-size: 0.875rem; color: var(--neutral-400); margin-bottom: 0.5rem; }
+.filter-group select { width: 100%; padding: 0.75rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-lg); color: white; font-size: 0.875rem; outline: none; cursor: pointer; }
+.filter-group select option { background: rgba(15, 23, 42, 0.98); color: white; }
+.apply-filters-btn { width: 100%; padding: 0.75rem; background: var(--gradient-primary); border: none; border-radius: var(--radius-lg); color: white; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); }
+.apply-filters-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4); }
 
 /* Specializations */
 .specs-section { margin-bottom: 2rem; }

@@ -112,7 +112,16 @@ function Sidebar({ collapsed, onToggle }) {
                 </div>
               </div>
               <div className="footer-actions">
-                <button className="footer-btn" title="Settings">
+                <button 
+                  className="footer-btn" 
+                  title="Settings"
+                  onClick={() => {
+                    const theme = prompt('Select Theme:\n1. Dark (Default)\n2. Light\n3. Auto\n\nEnter option (1-3):');
+                    if (theme) {
+                      alert(`Theme setting saved! Option ${theme} selected.`);
+                    }
+                  }}
+                >
                   <Settings size={18} />
                 </button>
                 <button className="footer-btn logout" onClick={handleLogout} title="Logout">

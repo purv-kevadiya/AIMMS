@@ -12,8 +12,16 @@
 .search-bar { flex: 1; display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.25rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-xl); }
 .search-bar svg { color: var(--neutral-500); }
 .search-bar input { flex: 1; background: none; border: none; color: white; font-size: 0.9375rem; outline: none; }
-.filter-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-xl); color: var(--neutral-300); font-size: 0.9375rem; cursor: pointer; transition: all var(--transition-fast); }
+.filter-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-xl); color: var(--neutral-300); font-size: 0.9375rem; cursor: pointer; transition: all var(--transition-fast); position: relative; }
 .filter-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.filters-panel { position: absolute; top: 100%; right: 0; margin-top: 0.5rem; padding: 1.5rem; background: rgba(15, 23, 42, 0.98); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-xl); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); z-index: 100; min-width: 280px; }
+.filters-panel h4 { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+.filter-group { margin-bottom: 1rem; }
+.filter-group label { display: block; font-size: 0.875rem; color: var(--neutral-400); margin-bottom: 0.5rem; }
+.filter-group select { width: 100%; padding: 0.75rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-lg); color: white; font-size: 0.875rem; outline: none; cursor: pointer; }
+.filter-group select option { background: rgba(15, 23, 42, 0.98); color: white; }
+.apply-filters-btn { width: 100%; padding: 0.75rem; background: var(--gradient-primary); border: none; border-radius: var(--radius-lg); color: white; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); }
+.apply-filters-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4); }
 
 /* Collection Type */
 .collection-type { display: flex; gap: 1rem; margin-bottom: 2rem; }
@@ -39,8 +47,18 @@
 .view-all { display: flex; align-items: center; gap: 0.25rem; background: none; border: none; color: var(--primary-400); font-size: 0.875rem; font-weight: 500; cursor: pointer; }
 
 /* Packages */
-.packages-section { margin-bottom: 2rem; }
+.packages-section { margin-bottom: 2rem; position: relative; }
+.package-controls { display: flex; align-items: center; gap: 0.5rem; }
+.package-nav-btn { padding: 0.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); color: white; cursor: pointer; transition: all var(--transition-fast); }
+.package-nav-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.package-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 .packages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.packages-slider { display: flex; gap: 1rem; transition: transform 0.3s ease; overflow: hidden; }
+.packages-slider .package-card { min-width: calc(25% - 0.75rem); flex-shrink: 0; }
+.selected-package-info { margin-top: 1rem; padding: 1rem; background: rgba(20, 184, 166, 0.1); border: 1px solid rgba(20, 184, 166, 0.3); border-radius: var(--radius-xl); display: flex; justify-content: space-between; align-items: center; }
+.selected-package-info h4 { color: white; font-size: 1rem; }
+.schedule-btn { padding: 0.75rem 1.5rem; background: var(--primary-500); border: none; border-radius: var(--radius-lg); color: white; font-weight: 600; cursor: pointer; transition: all var(--transition-fast); }
+.schedule-btn:hover { background: var(--primary-600); transform: translateY(-2px); }
 .package-card { position: relative; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-xl); padding: 1.5rem; transition: all var(--transition-fast); }
 .package-card:hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
 .popular-tag { position: absolute; top: 1rem; right: 1rem; padding: 0.25rem 0.5rem; background: var(--accent-amber); border-radius: var(--radius-sm); font-size: 0.6875rem; font-weight: 700; color: white; text-transform: uppercase; }

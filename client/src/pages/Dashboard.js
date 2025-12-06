@@ -63,6 +63,14 @@ const quickActions = [
 ];
 
 function Dashboard() {
+  const [showNotifications, setShowNotifications] = React.useState(false);
+  const notifications = [
+    { id: 1, title: 'Medication Reminder', message: 'Take Vitamin D3 at 10:00 AM', time: '2 min ago', read: false },
+    { id: 2, title: 'Lab Report Ready', message: 'Your blood test results are available', time: '1 hour ago', read: false },
+    { id: 3, title: 'Appointment Reminder', message: 'Dr. Consultation at 2:00 PM today', time: '3 hours ago', read: false },
+  ];
+  const unreadCount = notifications.filter(n => !n.read).length;
+
   return (
     <div className="dashboard">
       <div className="dashboard-header">
@@ -71,13 +79,37 @@ function Dashboard() {
           <p>Here's your health overview for today</p>
         </div>
         <div className="header-actions">
-          <button className="notification-btn">
-            <Bell size={20} />
-            <span className="notification-badge">3</span>
-          </button>
+          <div className="notification-wrapper">
+            <button 
+              className="notification-btn" 
+              onClick={() => setShowNotifications(!showNotifications)}
+            >
+              <Bell size={20} />
+              {unreadCount > 0 && <span className="notification-badge">{unreadCount}</span>}
+            </button>
+            {showNotifications && (
+              <div className="notifications-dropdown">
+                <div className="notifications-header">
+                  <h3>Notifications</h3>
+                  <button onClick={() => setShowNotifications(false)}>×</button>
+                </div>
+                <div className="notifications-list">
+                  {notifications.map(notif => (
+                    <div key={notif.id} className={`notification-item ${notif.read ? 'read' : ''}`}>
+                      <div className="notification-content">
+                        <h4>{notif.title}</h4>
+                        <p>{notif.message}</p>
+                        <span className="notification-time">{notif.time}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
           <div className="date-display">
             <Calendar size={18} />
-            <span>{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+            <span>{new Date().toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
           </div>
         </div>
       </div>

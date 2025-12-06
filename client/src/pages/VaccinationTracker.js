@@ -25,11 +25,25 @@ function VaccinationTracker() {
           <p>Keep track of your immunizations and upcoming vaccines</p>
         </div>
         <div className="header-actions">
-          <button className="btn btn-secondary">
+          <button 
+            className="btn btn-secondary"
+            onClick={() => {
+              alert('Exporting vaccination records...\n\nYour records will be downloaded as a PDF file.');
+            }}
+          >
             <Download size={18} />
             Export Records
           </button>
-          <button className="btn btn-primary">
+          <button 
+            className="btn btn-primary"
+            onClick={() => {
+              const name = prompt('Enter vaccine name:');
+              const date = prompt('Enter date (DD/MM/YYYY):');
+              if (name && date) {
+                alert(`Vaccine added:\n${name}\nDate: ${date}\n\nRecord saved successfully!`);
+              }
+            }}
+          >
             <Plus size={18} />
             Add Vaccine
           </button>

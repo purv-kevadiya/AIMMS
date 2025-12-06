@@ -4,8 +4,8 @@ import {
   Phone, 
   MapPin, 
   Heart,
-  Ambulance,
-  Hospital,
+  Truck,
+  Building2,
   User,
   Clock,
   Shield,
@@ -21,7 +21,7 @@ import './EmergencySOS.css';
 const emergencyContacts = [
   { id: 1, name: 'Emergency Services', number: '911', icon: AlertTriangle, color: 'danger', primary: true },
   { id: 2, name: 'Dr. Smith (Primary)', number: '+1 555-0123', icon: User, color: 'primary' },
-  { id: 3, name: 'City Hospital', number: '+1 555-0456', icon: Hospital, color: 'blue' },
+  { id: 3, name: 'City Hospital', number: '+1 555-0456', icon: Building2, color: 'blue' },
   { id: 4, name: 'Family (John)', number: '+1 555-0789', icon: Heart, color: 'rose' },
 ];
 
@@ -155,7 +155,7 @@ function EmergencySOS() {
             <span>Call 911</span>
           </button>
           <button className="action-card ambulance">
-            <Ambulance size={24} />
+            <Truck size={24} />
             <span>Request Ambulance</span>
           </button>
           <button className="action-card share">
@@ -201,7 +201,7 @@ function EmergencySOS() {
           {nearbyHospitals.map((hospital) => (
             <div key={hospital.id} className="hospital-card">
               <div className="hospital-icon">
-                <Hospital size={24} />
+                <Building2 size={24} />
               </div>
               <div className="hospital-info">
                 <div className="hospital-header">

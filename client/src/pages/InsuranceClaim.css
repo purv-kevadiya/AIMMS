@@ -1,5 +1,5 @@
 /* Insurance Claim Styles */
-.insurance-claim { max-width: 1200px; margin: 0 auto; }
+.insurance-claim { max-width: 100%; margin: 0 auto; padding: 0 1rem; box-sizing: border-box; }
 .insurance-claim .page-header { display: flex; justify-content: space-between; align-items: flex-start; }
 
 /* AI Banner */

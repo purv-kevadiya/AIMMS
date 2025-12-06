@@ -85,6 +85,8 @@ const schedule = [
 
 function Medications() {
   const [showAddModal, setShowAddModal] = useState(false);
+  const [medicationsList, setMedicationsList] = useState(medications);
+  const [editingMed, setEditingMed] = useState(null);
 
   return (
     <div className="medications">
@@ -93,7 +95,32 @@ function Medications() {
           <h1>Medication Manager</h1>
           <p>Track your medications and never miss a dose</p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowAddModal(true)}>
+        <button 
+          className="btn btn-primary" 
+          onClick={() => {
+            const name = prompt('Enter medication name:');
+            const dosage = prompt('Enter dosage:');
+            const frequency = prompt('Enter frequency (e.g., "Once daily"):');
+            if (name && dosage && frequency) {
+              const newMed = {
+                id: medicationsList.length + 1,
+                name,
+                dosage,
+                frequency,
+                time: ['08:00 AM'],
+                category: 'General',
+                color: 'blue',
+                remaining: 30,
+                totalDays: 30,
+                nextDose: 'Tomorrow 08:00 AM',
+                takenToday: false,
+                instructions: 'Take as directed'
+              };
+              setMedicationsList([...medicationsList, newMed]);
+              alert('Medication added successfully!');
+            }
+          }}
+        >
           <Plus size={20} />
           Add Medication
         </button>
@@ -149,17 +176,35 @@ function Medications() {
       <div className="medications-grid">
         <h2>My Medications</h2>
         <div className="meds-grid">
-          {medications.map((med) => (
+          {medicationsList.map((med) => (
             <div key={med.id} className={`med-card ${med.color}`}>
               <div className="med-header">
                 <div className="med-icon">
                   <Pill size={24} />
                 </div>
                 <div className="med-actions">
-                  <button className="action-btn">
+                  <button 
+                    className="action-btn"
+                    onClick={() => {
+                      const newName = prompt('Enter medication name:', med.name);
+                      const newDosage = prompt('Enter dosage:', med.dosage);
+                      if (newName && newDosage) {
+                        setMedicationsList(medicationsList.map(m => 
+                          m.id === med.id ? { ...m, name: newName, dosage: newDosage } : m
+                        ));
+                      }
+                    }}
+                  >
                     <Edit size={16} />
                   </button>
-                  <button className="action-btn danger">
+                  <button 
+                    className="action-btn danger"
+                    onClick={() => {
+                      if (window.confirm(`Delete ${med.name}?`)) {
+                        setMedicationsList(medicationsList.filter(m => m.id !== med.id));
+                      }
+                    }}
+                  >
                     <Trash2 size={16} />
                   </button>
                 </div>
@@ -209,7 +254,16 @@ function Medications() {
                     Taken today
                   </span>
                 ) : (
-                  <button className="take-btn">Mark as Taken</button>
+                  <button 
+                    className="take-btn"
+                    onClick={() => {
+                      setMedicationsList(medicationsList.map(m => 
+                        m.id === med.id ? { ...m, takenToday: true } : m
+                      ));
+                    }}
+                  >
+                    Mark as Taken
+                  </button>
                 )}
               </div>
             </div>
